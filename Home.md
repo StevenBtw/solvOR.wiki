@@ -26,8 +26,9 @@ solvOR is a pure Python optimization library that's readable, practical, and doe
 
 **I'm exploring, good enough is fine...**
 - I have a decent starting point → [`tabu_search`](tabu_search) or [`anneal`](anneal)
-- I'm searching in the dark → [`evolve`](evolve)
-- My function is smooth → [`adam`](adam) or [`gradient_descent`](gradient_descent)
+- I'm searching in the dark → [`evolve`](evolve) or [`differential_evolution`](differential_evolution)
+- Continuous, no gradients → [`particle_swarm`](particle_swarm) or [`nelder_mead`](nelder_mead)
+- My function is smooth → [`adam`](adam), [`bfgs`](bfgs), or [`gradient_descent`](gradient_descent)
 - Each evaluation is expensive → [`bayesian_opt`](bayesian_opt)
 
 **I need a path through a graph...**
@@ -42,14 +43,21 @@ solvOR is a pure Python optimization library that's readable, practical, and doe
 - Connect all nodes minimally → [`kruskal`](kruskal) or [`prim`](prim)
 - One-to-one matching → [`hungarian`](hungarian)
 
+**I have a classic problem...**
+- 0/1 knapsack → [`solve_knapsack`](solve_knapsack)
+- Bin packing → [`solve_binpack`](solve_binpack)
+- Job shop scheduling → [`solve_jobshop`](solve_jobshop)
+- Traveling salesman → [`solve_tsp`](solve_tsp) or [`anneal`](anneal)
+
 ### Learn by Example
 
 Check out the **[Cookbook](Cookbook)** for complete examples solving real problems:
-- [Traveling Salesman Problem](Cookbook-TSP)
-- [Sudoku Solver](Cookbook-Sudoku)
-- [Resource Allocation](Cookbook-Resource-Allocation)
-- [N-Queens Puzzle](Cookbook-N-Queens)
-- And more!
+- [Traveling Salesman](Cookbook-TSP) - Multiple approaches compared
+- [Sudoku Solver](Cookbook-Sudoku) - Constraint programming
+- [Diet Problem](Cookbook-Diet-Problem) - Linear programming classic
+- [Nurse Scheduling](Cookbook-Nurse-Scheduling) - SAT encoding
+- [N-Queens](Cookbook-N-Queens) - Backtracking
+- And more in the [full cookbook](Cookbook)!
 
 ## Philosophy
 

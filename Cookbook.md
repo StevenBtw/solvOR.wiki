@@ -7,19 +7,30 @@ Working examples solving real problems with solvOR.
 ### Routing & Combinatorial
 - **[Traveling Salesman](Cookbook-TSP)** - Find the shortest tour visiting all cities
 - **[Knapsack Problem](Cookbook-Knapsack)** - Select items to maximize value within weight limit
+- **[Bin Packing](Cookbook-Bin-Packing)** - Pack items into minimum bins
 
 ### Puzzles & Games
 - **[Sudoku Solver](Cookbook-Sudoku)** - Solve 9×9 Sudoku using constraint programming
 - **[N-Queens](Cookbook-N-Queens)** - Place N queens on a board with no conflicts
 - **[Graph Coloring](Cookbook-Graph-Coloring)** - Color nodes so adjacent nodes differ
+- **[Magic Square](Cookbook-Magic-Square)** - Numbers 1-N² with equal row/column/diagonal sums
+- **[Pentomino Tiling](Cookbook-Pentomino)** - Tile a rectangle with pentomino pieces
 
 ### Scheduling & Allocation
 - **[Resource Allocation](Cookbook-Resource-Allocation)** - Optimal task assignment with MILP
 - **[Assignment Problem](Cookbook-Assignment)** - Match workers to tasks optimally
+- **[Nurse Scheduling](Cookbook-Nurse-Scheduling)** - Shift scheduling with SAT
+- **[Job Shop Scheduling](Cookbook-Job-Shop)** - Multi-machine job scheduling
 
 ### Networks & Routing
 - **[Shortest Path Grid](Cookbook-Shortest-Path-Grid)** - Navigate a maze or grid
 - **[Max Flow Network](Cookbook-Max-Flow-Network)** - Find maximum throughput
+- **[Currency Arbitrage](Cookbook-Currency-Arbitrage)** - Detect arbitrage with Bellman-Ford
+
+### Linear Programming
+- **[Diet Problem](Cookbook-Diet-Problem)** - Minimum cost nutrition (LP classic)
+- **[Production Planning](Cookbook-Production-Planning)** - Maximize profit with resource constraints
+- **[Portfolio Optimization](Cookbook-Portfolio)** - Asset allocation with LP
 
 ## Usage Pattern
 

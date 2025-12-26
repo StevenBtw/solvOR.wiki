@@ -1,8 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/logo-light.svg">
-  <img alt="solvOR" src="docs/assets/logo-light.svg" width="200">
-</picture>
+![solvOR](https://raw.githubusercontent.com/StevenBtw/solvOR/main/docs/assets/logo-light.svg)
 
 **Solvor all your optimization needs.**
 

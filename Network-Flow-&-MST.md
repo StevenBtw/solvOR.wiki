@@ -82,7 +82,7 @@ Both guarantee the same optimal MST. Kruskal is simpler, Prim integrates better 
 ## Quick Example
 
 ```python
-from solvor import max_flow, min_cost_flow, kruskal, prim, hungarian
+from solvor import max_flow, min_cost_flow, kruskal, prim, solve_hungarian
 
 # Max flow: How much can flow from source to sink?
 graph = {
@@ -137,7 +137,7 @@ print(result.objective)  # 9 (total weight)
 
 ### Assignment as Flow
 - `solve_assignment` is just min_cost_flow in disguise
-- For large assignments, `hungarian` algorithm is faster (O(n³))
+- For large assignments, `solve_hungarian` algorithm is faster (O(n³))
 - Use flow formulation when you need additional constraints
 
 ## The Max-Flow Min-Cut Theorem

@@ -4,6 +4,12 @@
 
 solvOR is a pure Python optimization library that's readable, practical, and doesn't need numpy or scipy. Each solver fits in one file you can actually read.
 
+## Requirements
+
+**Python 3.12+** is required. Tested on Python 3.12, 3.13, and 3.14.
+
+> **Performance tip:** Python 3.14 is fastest, then 3.13, then 3.12. If performance matters, use the latest Python.
+
 ## Quick Navigation
 
 ### By Category
@@ -41,12 +47,12 @@ solvOR is a pure Python optimization library that's readable, practical, and doe
 - Maximum throughput → [`max_flow`](max_flow)
 - Minimum cost routing → [`min_cost_flow`](min_cost_flow) or [`network_simplex`](network_simplex)
 - Connect all nodes minimally → [`kruskal`](kruskal) or [`prim`](prim)
-- One-to-one matching → [`hungarian`](hungarian)
+- One-to-one matching → [`solve_hungarian`](solve_hungarian)
 
 **I have a classic problem...**
 - 0/1 knapsack → [`solve_knapsack`](solve_knapsack)
-- Bin packing → [`solve_binpack`](solve_binpack)
-- Job shop scheduling → [`solve_jobshop`](solve_jobshop)
+- Bin packing → [`solve_bin_pack`](solve_bin_pack)
+- Job shop scheduling → [`solve_job_shop`](solve_job_shop)
 - Traveling salesman → [`solve_tsp`](solve_tsp) or [`anneal`](anneal)
 
 ### Learn by Example
@@ -58,6 +64,10 @@ Check out the **[Cookbook](Cookbook)** for complete examples solving real proble
 - [Nurse Scheduling](Cookbook-Nurse-Scheduling) - SAT encoding
 - [N-Queens](Cookbook-N-Queens) - Backtracking
 - And more in the [full cookbook](Cookbook)!
+
+### Help & Troubleshooting
+
+Having issues? Check the **[Troubleshooting](Troubleshooting)** guide for common problems and solutions.
 
 ## Philosophy
 
@@ -87,7 +97,7 @@ uv add solvor
 ```
 
 ```python
-from solvor import solve_lp, dijkstra, hungarian
+from solvor import solve_lp, dijkstra, solve_hungarian
 
 # Linear programming
 result = solve_lp(c=[1, 2], A=[[1, 1]], b=[4])
@@ -100,7 +110,7 @@ print(result.solution)  # ['A', 'B', 'C']
 
 # Assignment
 costs = [[10, 5], [3, 9]]
-result = hungarian(costs)
+result = solve_hungarian(costs)
 print(result.solution)  # [1, 0]
 ```
 

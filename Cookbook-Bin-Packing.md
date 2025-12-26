@@ -11,12 +11,12 @@ Given items with sizes and bins with fixed capacity, assign each item to a bin w
 ## Quick Example
 
 ```python
-from solvor.bin_pack import solve_binpack
+from solvor import solve_bin_pack
 
 items = [4, 8, 1, 4, 2, 1, 5, 3]
 capacity = 10
 
-result = solve_binpack(items, capacity, algorithm="best-fit-decreasing")
+result = solve_bin_pack(items, capacity, algorithm="best-fit-decreasing")
 print(f"Bins used: {int(result.objective)}")
 
 # Show bin contents
@@ -50,5 +50,5 @@ See `examples/classic/bin_packing/bin_packing_benchmark.py` for the Falkenauer b
 
 ## See Also
 
-- [`solve_binpack`](solve_binpack)
+- [`solve_bin_pack`](solve_bin_pack)
 - [`solve_knapsack`](solve_knapsack)

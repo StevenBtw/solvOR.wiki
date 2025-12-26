@@ -4,7 +4,7 @@ You have workers and tasks. Each worker can do each task at some cost. What's th
 
 ## Solvers in this Category
 
-### [hungarian](hungarian)
+### [solve_hungarian](solve_hungarian)
 The Hungarian algorithm for optimal assignment. O(n³) and the go-to for pure assignment problems. Elegant, optimal, and reasonably fast.
 
 **Complexity:** O(n³)
@@ -38,15 +38,15 @@ Assignment via min-cost flow reduction. Models assignment as a bipartite flow pr
 
 | Solver | Implementation | Use When |
 |--------|----------------|----------|
-| `hungarian` | Specialized O(n³) algorithm | Pure assignment, best performance |
+| `solve_hungarian` | Specialized O(n³) algorithm | Pure assignment, best performance |
 | `solve_assignment` | Min-cost flow reduction | Learning, or need flow-based extensions |
 
-**Rule of thumb:** Use `hungarian` for assignment. Only use `solve_assignment` if you need to understand flow-based approaches or extend to more complex flow problems.
+**Rule of thumb:** Use `solve_hungarian` for assignment. Only use `solve_assignment` if you need to understand flow-based approaches or extend to more complex flow problems.
 
 ## Quick Example
 
 ```python
-from solvor import hungarian, solve_assignment
+from solvor import solve_hungarian, solve_assignment
 
 # Cost matrix: rows = workers, columns = tasks
 costs = [
@@ -56,12 +56,12 @@ costs = [
 ]
 
 # Hungarian algorithm
-result = hungarian(costs)
+result = solve_hungarian(costs)
 print(result.solution)  # [1, 0, 2] -> Worker 0→Task B, 1→A, 2→C
 print(result.objective) # 20 (5 + 3 + 12)
 
 # Maximize instead of minimize
-result = hungarian(costs, minimize=False)
+result = solve_hungarian(costs, minimize=False)
 print(result.solution)  # Assignment maximizing total value
 
 # Same problem via flow
@@ -147,7 +147,7 @@ latencies = [
     [30, 40, 10, 20],  # Server 2 latencies
 ]
 
-result = hungarian(latencies)
+result = solve_hungarian(latencies)
 # result.solution = [0, 1, 2, ?]
 # Interpretation:
 #   Server 0 handles Request 0 (10ms)

@@ -15,7 +15,7 @@ Each job has a sequence of operations, each requiring a specific machine for a s
 ## Quick Example
 
 ```python
-from solvor.job_shop import solve_jobshop
+from solvor import solve_job_shop
 
 # Job = [(machine, duration), ...]
 jobs = [
@@ -24,7 +24,7 @@ jobs = [
     [(1, 4), (2, 3)],          # Job 2
 ]
 
-result = solve_jobshop(jobs, rule="spt", local_search=True)
+result = solve_job_shop(jobs, rule="spt", local_search=True)
 print(f"Makespan: {result.objective}")
 
 # Show schedule
@@ -48,5 +48,5 @@ See `examples/classic/job_shop_scheduling/ft06_benchmark.py` for the classic Fis
 
 ## See Also
 
-- [`solve_jobshop`](solve_jobshop)
+- [`solve_job_shop`](solve_job_shop)
 - [Constraint Programming](Constraint-Programming)

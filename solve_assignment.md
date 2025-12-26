@@ -20,4 +20,4 @@ print(result.solution)  # [1, 0]
 ```
 
 ## See Also
-- [`hungarian`](hungarian) - Faster
+- [`solve_hungarian`](solve_hungarian) - Faster

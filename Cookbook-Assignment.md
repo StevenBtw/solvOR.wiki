@@ -5,7 +5,7 @@ Optimally assign workers to tasks minimizing total cost.
 ## Example
 
 ```python
-from solvor import hungarian
+from solvor import solve_hungarian
 
 # Cost matrix: cost[worker][task]
 costs = [
@@ -15,7 +15,7 @@ costs = [
     [7, 6, 9, 4]    # Worker 3
 ]
 
-result = hungarian(costs)
+result = solve_hungarian(costs)
 
 print(f"Assignment: {result.solution}")
 print(f"Total cost: {result.objective}")
@@ -27,5 +27,5 @@ for worker, task in enumerate(result.solution):
 ```
 
 ## See Also
-- [`hungarian`](hungarian)
+- [`solve_hungarian`](solve_hungarian)
 - [Assignment](Assignment)

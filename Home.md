@@ -10,9 +10,109 @@ solvOR is a pure Python optimization library that's readable, practical, and doe
 
 > **Performance tip:** Python 3.14 is fastest, then 3.13, then 3.12. If performance matters, use the latest Python.
 
-## Quick Navigation
+---
 
-### By Category
+## Solvers
+
+### Exact Methods
+
+| Solver | Description |
+|--------|-------------|
+| [Linear Programming](solve_lp) | Continuous optimization with linear constraints |
+| [Mixed-Integer LP](solve_milp) | Linear programming with integer variables |
+| [SAT Solver](solve_sat) | Boolean satisfiability problems |
+| [CP-SAT Model](Model-(CP-SAT)) | Constraint programming with complex constraints |
+
+### Metaheuristics
+
+| Solver | Description |
+|--------|-------------|
+| [Simulated Annealing](anneal) | Temperature-based local search |
+| [Tabu Search](tabu_search) | Memory-based local search |
+| [Genetic Algorithm](evolve) | Population-based evolution |
+| [Differential Evolution](differential_evolution) | Continuous evolutionary optimization |
+| [Particle Swarm](particle_swarm) | Swarm intelligence optimization |
+
+### Gradient-Based
+
+| Solver | Description |
+|--------|-------------|
+| [Gradient Descent](gradient_descent) | Basic first-order optimization |
+| [Adam Optimizer](adam) | Adaptive moment estimation |
+| [BFGS](bfgs) | Quasi-Newton method |
+| [RMSprop](rmsprop) | Root mean square propagation |
+| [Momentum](momentum) | Gradient descent with momentum |
+
+### Derivative-Free
+
+| Solver | Description |
+|--------|-------------|
+| [Nelder-Mead](nelder_mead) | Simplex-based direct search |
+| [Powell's Method](powell) | Direction set optimization |
+| [Bayesian Optimization](bayesian_opt) | Expensive function optimization |
+
+### Pathfinding
+
+| Solver | Description |
+|--------|-------------|
+| [Breadth-First Search](bfs) | Unweighted shortest path |
+| [Depth-First Search](dfs) | Graph exploration |
+| [Dijkstra's Algorithm](dijkstra) | Weighted shortest path |
+| [A* Search](astar-&-astar_grid) | Heuristic-guided pathfinding |
+| [Bellman-Ford](bellman_ford) | Handles negative weights |
+| [Floyd-Warshall](floyd_warshall) | All-pairs shortest paths |
+
+### Network Flow & MST
+
+| Solver | Description |
+|--------|-------------|
+| [Max Flow](max_flow) | Maximum network throughput |
+| [Min Cost Flow](min_cost_flow) | Cheapest network routing |
+| [Network Simplex](network_simplex) | LP-based network flow |
+| [Kruskal's MST](kruskal) | Minimum spanning tree (edge-based) |
+| [Prim's MST](prim) | Minimum spanning tree (vertex-based) |
+
+### Specialized Solvers
+
+| Solver | Description |
+|--------|-------------|
+| [TSP Solver](solve_tsp) | Traveling salesman problem |
+| [Knapsack Solver](solve_knapsack) | 0/1 knapsack problem |
+| [Bin Packing](solve_bin_pack) | Bin packing problem |
+| [Job Shop Scheduling](solve_job_shop) | Job shop scheduling |
+| [Hungarian Algorithm](solve_hungarian) | Optimal assignment |
+| [Exact Cover](solve_exact_cover) | Exact cover with Algorithm X |
+
+---
+
+## Cookbook
+
+Learn by example with complete, runnable solutions:
+
+| Recipe | Technique |
+|--------|-----------|
+| [Traveling Salesman](Cookbook-TSP) | Multiple approaches compared |
+| [Sudoku Solver](Cookbook-Sudoku) | Constraint programming |
+| [Diet Problem](Cookbook-Diet-Problem) | Linear programming classic |
+| [Nurse Scheduling](Cookbook-Nurse-Scheduling) | SAT encoding |
+| [N-Queens](Cookbook-N-Queens) | Backtracking |
+| [Graph Coloring](Cookbook-Graph-Coloring) | Constraint satisfaction |
+| [Knapsack Problem](Cookbook-Knapsack) | Dynamic programming |
+| [Max Flow Network](Cookbook-Max-Flow-Network) | Network optimization |
+| [Resource Allocation](Cookbook-Resource-Allocation) | Linear programming |
+| [Shortest Path Grid](Cookbook-Shortest-Path-Grid) | Pathfinding |
+| [Job Shop Scheduling](Cookbook-Job-Shop) | CP-SAT modeling |
+| [Bin Packing](Cookbook-Bin-Packing) | First-fit decreasing |
+| [Assignment Problem](Cookbook-Assignment) | Hungarian algorithm |
+
+See the [full Cookbook](Cookbook) for more examples.
+
+---
+
+## Category Guides
+
+Deep dives into each optimization category:
+
 - **[Linear & Integer Programming](Linear-&-Integer-Programming)** - Resource allocation, scheduling, production planning
 - **[Constraint Programming](Constraint-Programming)** - Sudoku, N-Queens, logic puzzles
 - **[Metaheuristics](Metaheuristics)** - TSP, combinatorial optimization, local search
@@ -22,50 +122,9 @@ solvOR is a pure Python optimization library that's readable, practical, and doe
 - **[Assignment](Assignment)** - Optimal matching, task allocation
 - **[Exact Cover](Exact-Cover)** - Tiling puzzles, exact cover problems
 
-### Quick Decision Tree
+---
 
-**I need the optimal solution and...**
-- My constraints are linear → [`solve_lp`](solve_lp)
-- Some variables must be integers → [`solve_milp`](solve_milp)
-- It's all boolean logic → [`solve_sat`](solve_sat)
-- I have complex constraints → [`Model`](Model) (CP-SAT)
-
-**I'm exploring, good enough is fine...**
-- I have a decent starting point → [`tabu_search`](tabu_search) or [`anneal`](anneal)
-- I'm searching in the dark → [`evolve`](evolve) or [`differential_evolution`](differential_evolution)
-- Continuous, no gradients → [`particle_swarm`](particle_swarm) or [`nelder_mead`](nelder_mead)
-- My function is smooth → [`adam`](adam), [`bfgs`](bfgs), or [`gradient_descent`](gradient_descent)
-- Each evaluation is expensive → [`bayesian_opt`](bayesian_opt)
-
-**I need a path through a graph...**
-- Unweighted graph → [`bfs`](bfs) or [`dfs`](dfs)
-- Weighted, non-negative → [`dijkstra`](dijkstra) or [`astar`](astar)
-- Negative edge weights → [`bellman_ford`](bellman_ford)
-- All pairs shortest paths → [`floyd_warshall`](floyd_warshall)
-
-**I'm working with networks...**
-- Maximum throughput → [`max_flow`](max_flow)
-- Minimum cost routing → [`min_cost_flow`](min_cost_flow) or [`network_simplex`](network_simplex)
-- Connect all nodes minimally → [`kruskal`](kruskal) or [`prim`](prim)
-- One-to-one matching → [`solve_hungarian`](solve_hungarian)
-
-**I have a classic problem...**
-- 0/1 knapsack → [`solve_knapsack`](solve_knapsack)
-- Bin packing → [`solve_bin_pack`](solve_bin_pack)
-- Job shop scheduling → [`solve_job_shop`](solve_job_shop)
-- Traveling salesman → [`solve_tsp`](solve_tsp) or [`anneal`](anneal)
-
-### Learn by Example
-
-Check out the **[Cookbook](Cookbook)** for complete examples solving real problems:
-- [Traveling Salesman](Cookbook-TSP) - Multiple approaches compared
-- [Sudoku Solver](Cookbook-Sudoku) - Constraint programming
-- [Diet Problem](Cookbook-Diet-Problem) - Linear programming classic
-- [Nurse Scheduling](Cookbook-Nurse-Scheduling) - SAT encoding
-- [N-Queens](Cookbook-N-Queens) - Backtracking
-- And more in the [full cookbook](Cookbook)!
-
-### Help & Troubleshooting
+## Help
 
 Having issues? Check the **[Troubleshooting](Troubleshooting)** guide for common problems and solutions.
 

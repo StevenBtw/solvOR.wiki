@@ -2,8 +2,6 @@
 
 **Solvor all your optimization needs.**
 
----
-
 ## Documentation has moved
 
 The full documentation is now available at:

@@ -6,7 +6,7 @@
 
 The full documentation is now available at:
 
-## **[solvOR.ai](https://solvor.ai)**
+## **[solvOR.ai](https://solvOR.ai)**
 
 Visit the new docs site for:
 
@@ -26,6 +26,6 @@ uv add solvor
 
 ## Links
 
-- [Documentation](https://solvor.ai)
-- [PyPI](https://pypi.org/project/solvor/)
+- [Documentation](https://solvOR.ai)
+- [PyPI](https://pypi.org/project/solvOR/)
 - [GitHub](https://github.com/StevenBtw/solvOR)
